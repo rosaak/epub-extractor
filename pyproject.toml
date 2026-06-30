@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "epub-extractor"
+version = "0.1.0"
+description = "Convert EPUB files to Markdown chapters with extracted images"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "ebooklib>=0.20",
+    "markitdown>=0.1.6",
+    "typer>=0.26.8",
+]
+
+[project.scripts]
+epub-extract = "epub_extractor.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.setuptools.packages]
+find = {}
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
